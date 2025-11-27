@@ -7,7 +7,7 @@ from human_pref.inference.modeling_llama import LlamaForSequenceClassification
 
 save_path = "../uploads/m3"
 checkpoint_path = "../artifacts/stage3/m3/update_last.pth"
-model_name_or_path = "RLHFlow/ArmoRM-Llama3-8B-v0.1"
+model_name_or_path = "Skywork/Skywork-Reward-V2-Llama-3.1-8B"
 
 tokenizer = AutoTokenizer.from_pretrained(model_name_or_path)
 model = LlamaForSequenceClassification.from_pretrained(

@@ -7,7 +7,7 @@ from human_pref.inference.modeling_gemma2 import Gemma2ForSequenceClassification
 
 save_path = "../uploads/m0"
 checkpoint_path = "../artifacts/stage3/m0/update_last.pth"
-model_name_or_path = "google/gemma-2-9b-it"
+model_name_or_path = "google/gemma-3-12b-it"
 
 tokenizer = AutoTokenizer.from_pretrained(model_name_or_path)
 model = Gemma2ForSequenceClassification.from_pretrained(

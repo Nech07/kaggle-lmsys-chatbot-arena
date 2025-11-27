@@ -5,25 +5,22 @@ from detectron2.config import LazyCall as L
 
 # from detectron2.config import instantiate
 from fvcore.common.param_scheduler import CompositeParamScheduler, LinearParamScheduler
-from transformers import AutoTokenizer
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+from transformers.models.gemma3.modeling_gemma3 import Gemma3DecoderLayer
 from torch.distributed.fsdp import ShardingStrategy, MixedPrecision
 from torch.distributed.fsdp.wrap import transformer_auto_wrap_policy
 
 from human_pref.data.dataset import LMSYSDataset
 from human_pref.data.processors import ProcessorPAB
-from human_pref.models.modeling_gemma2_fast import (
-    Gemma2DecoderLayer,
-    Gemma2ForSequenceClassification,
-)
 from human_pref.anyprecision_optimizer import AnyPrecisionAdamW
 
 
-model_name_or_path = "google/gemma-2-27b-it"
+model_name_or_path = "google/gemma-3-27b-it"
 
 
 # model config
 def build_model():
-    model = Gemma2ForSequenceClassification.from_pretrained(
+    model = AutoModelForSequenceClassification.from_pretrained(
         model_name_or_path,
         torch_dtype=torch.bfloat16,
         num_labels=3,
@@ -158,7 +155,7 @@ train = dict(
 fsdp = dict(
     auto_wrap_policy=functools.partial(
         transformer_auto_wrap_policy,
-        transformer_layer_cls={Gemma2DecoderLayer},
+        transformer_layer_cls={Gemma3DecoderLayer},
     ),
     sharding_strategy=ShardingStrategy.NO_SHARD,
     mixed_precision=MixedPrecision(
