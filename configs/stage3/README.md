@@ -2,8 +2,8 @@
 
 ## Models
 
-0. google/gemma-2-9b-it
-3. RLHFlow/ArmoRM-Llama3-8B-v0.1
+0. google/gemma-3-12b-it
+3. Skywork/Skywork-Reward-V2-Llama-3.1-8B
 
 ## Data
 

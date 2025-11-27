@@ -18,7 +18,7 @@ from human_pref.models.modeling_llama_fast import (
 )
 
 
-model_name_or_path = "RLHFlow/ArmoRM-Llama3-8B-v0.1"
+model_name_or_path = "Skywork/Skywork-Reward-V2-Llama-3.1-8B"
 
 
 # model config
